@@ -6,7 +6,7 @@
             <form action="/update-image/<%= user._id %>" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
                 <div class="mb-3">
                     <label for="image" class="form-label">Original Image Preview</label><br>
-                    <% if(!currUser.image.url){ %>
+                    <% if(!user?.image?.url){ %>
                         <img src="/Icon/navbar-icon-user.png" alt="Original Image" class="listingImg-update"
                             id="update-img">
                         <% }else{ %>
