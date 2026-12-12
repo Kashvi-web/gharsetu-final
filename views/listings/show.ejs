@@ -10,9 +10,11 @@
     }
 </style>
 <script>
-    const mapToken = "<%= process.env.MAP_TOKEN %>";
-    // const listing = <%#- JSON.stringify(listing) %>;
-    const listing = JSON.parse(`<%- JSON.stringify(listing) %>`);
+    const mapToken = "<%= process.env.MAP_TOKEN || '' %>";
+</script>
+<script id="listing-data" type="application/json"><%- JSON.stringify(listing).replace(/</g, "\\u003c") %></script>
+<script>
+    const listing = JSON.parse(document.getElementById("listing-data").textContent);
 </script>
     <div class="row mt-3 show-main">
         <div class="show-body">
@@ -21,18 +23,18 @@
             </div>
             <div class="card col-8 offset-2 show-card listing-card">
                 <div class="show-card-img">
-                    <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
+                    <img src="<%= listing.image?.url || '/Icon/listing-img-pre.png' %>" class="card-img-top show-img" alt="listing_image">
                 </div>
                 <div class="card-body ms-1">
-                    <p class="card-text"><b>Owned by :</b> <b><i>@<%= listing.owner.username %></i></b></p>
+                    <p class="card-text"><b>Owned by :</b> <b><i>@<%= listing.owner?.username || 'Unknown' %></i></b></p>
                     <p class="card-text"><b>Description :</b> <%= listing.description %> </p>
-                    <p class="card-text"><b>Price :</b> &#8377; <%= listing.price.toLocaleString("en-In") %> / night </p>
-                    <p class="card-text"><b>Country :</b> <%= listing.location %>, <%= listing.country %>  <i class="fa-solid fa-location-dot" style="margin-right: 1rem; font-size: 1.25rem;"></i></p>
-                    <p class="card-text"><b>Category :</b> <%= listing.category.slice(",").join(", ") %> </p>
+                    <p class="card-text"><b>Price :</b> &#8377; <%= Number(listing.price || 0).toLocaleString("en-IN") %> / night </p>
+                    <p class="card-text"><b>Location :</b> <%= listing.location %>, <%= listing.country %>  <i class="fa-solid fa-location-dot" style="margin-right: 1rem; font-size: 1.25rem;"></i></p>
+                    <p class="card-text"><b>Category :</b> <%= (listing.category || []).join(", ") %> </p>
                 </div>
             </div>
             <!-- Authorization  -->
-            <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
+            <% if(currUser && listing.owner && String(currUser._id) === String(listing.owner._id)){ %>
             <div class="btns offset-2 ">
                 <div class="btns-edit">
                     <a type="button" href="/listings/<%= listing._id %>/edit" class="btn btn-dark col-1 offset-3 edit-btn styleBtn">Edit</a>
@@ -90,12 +92,11 @@
                             <div class="card-body mb-2 review-card">
                                 <p class="starability-result" data-rating="<%= review.rating %>"></p>
                                 <span style="max-width: 80vw;">
-                                    <h5 class="card-title">@<%= review.author.username %> &nbsp; :</h5>
+                                    <h5 class="card-title">@<%= review.author?.username || 'Anonymous' %> &nbsp; :</h5>
                                     <p class="card-text mb-1 review-comment"><%= review.comment %></p>
                                 </span>
-                                <!-- <p class="card-text"><%# review.rating %> Stars</p> -->
                             </div>
-                            <% if(currUser && currUser._id.equals(review.author._id)){ %>
+                            <% if(currUser && review.author && String(currUser._id) === String(review.author._id)){ %>
                             <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" class="mb-1 review-del needs-validation" method="post">
                                 <!-- <button class="btn btn-sm btn-danger">Delete</button> -->
                                 <button class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></button>
@@ -116,7 +117,6 @@
                         <div class="icon icon-plus" onclick="zoomin()"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                         <div class="icon icon-min" onclick="zoomout()"><i class="fa-solid fa-magnifying-glass-minus"></i></div>
                     </div>
-                    <div class="akash"><a href="https://github.com/akashdeep023">AD GitHub</a></div>
                 </div>
             </div>
         </div>

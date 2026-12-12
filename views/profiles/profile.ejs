@@ -5,7 +5,7 @@
         <div class="main-profiles mt-2">
             <div class="main-profile-detail">
                 <div class="profile-img">
-                    <% if(!currUser.image.url) {%>
+                    <% if(!currUser?.image?.url) {%>
                         <img src="/Icon/navbar-icon-user.png">
                     <% } else{%>
                         <img src="<%= currUser.image.url %>">
@@ -142,7 +142,7 @@
                             <div class="card col listing-card index-res">
                                 <div class="index-res-img">
                                     <div class="card-img">
-                                        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" />
+                                        <img src="<%= listing.image?.url || '/Icon/listing-img-pre.png' %>" class="card-img-top" alt="listing_image" />
                                     </div>
                                     <div class="card-body mt-1 ms-2">
                                         <p class="card-text" style="display: block;">
